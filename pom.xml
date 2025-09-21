@@ -3,50 +3,54 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
                              http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
+
   <groupId>org.kmit</groupId>
   <artifactId>OLTRS</artifactId>
   <packaging>war</packaging>
-  <version>0.O.1-SNAPSHOT<version> 
+  <version>0.0.1-SNAPSHOT</version> 
 
   <name>OLTRS Maven Webapp</name>
   <url>http://maven.apache.org</url>
 
   <dependencies>
-   <dependency>
+    <!-- JUnit Dependency -->
+    <dependency>
+      <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <artifactId>junit</artifactId>
-      <version>abc</version> 
+      <version>4.13.2</version> 
       <scope>test</scope>
     </dependency>
+
+    <!-- MySQL Connector Dependency -->
     <dependency>
       <groupId>mysql</groupId>
-      <artifactId>mysqldb-connector</artifactId>
+      <artifactId>mysql-connector-java</artifactId>
       <version>8.0.33</version>
     </dependency>
-   <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-lang3</artifactId>
-      <version>3.13</version>
-      <scope>runtimee</scope> 
-    </dependency>
-    <dependency>
-      <groupId>com.fake.library</groupId>
-      <artifactId>fakelib</artifactId>
-      <version>1.0.0</version>
-    </dependency>
-   
+
+    <!-- Spring Core Dependency -->
     <dependency>
       <groupId>org.springframework</groupId>
-      <artifactId>spring-core-xx</artifactId>
+      <artifactId>spring-core</artifactId>
       <version>5.3.24</version>
     </dependency>
-    <dependency>
-      <groupId>org.apche.logging</groupId>
-      <artifactId>log4j</artifactId>
-      <version>2.20.0</version>
-    </dependency>
   </dependencies>
+
   <build>
-    <finalNames>OLTRS!!</finalNames>
+    <!-- Final Name of the WAR File -->
+    <finalName>OLTRS</finalName> <!-- WAR file name -->
+
+    <plugins>
+      <!-- Maven WAR Plugin to package the WAR file -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.3.2</version> <!-- You can use the latest stable version -->
+        <configuration>
+          <warName>OLTRS</warName> <!-- Name of the WAR file -->
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
+
 </project>
